@@ -1,0 +1,31 @@
+{ 
+    "pokemon": {
+        "Piplup": [
+            {"id":"#0393", "type":"water", "hp":50},
+            {"move":"hydro pump", "type":"water", "power":30, "accuracy":70},
+            {"move":"bubble beam", "type":"water", "power":10, "accuracy":100},
+            {"move":"water gun", "type":"water", "power":8, "accuracy":100}
+        ],
+
+        "Oshawott":[
+            {"id":"#0501", "type":"water", "hp":60},
+            {"move":"hydro pump", "type":"water", "power":30, "accuracy":70},
+            {"move":"aerial ace", "type":"flying", "power":10, "accuracy":100},
+            {"move":"razor shell", "type":"water", "power":8, "accuracy":100}
+        ],
+
+        "Scraggy": [
+            {"id":"#0559", "type":"dark", "hp":70},
+            {"move":"head smash", "type":"rock", "power":30, "accuracy":70},
+            {"move":"crunch", "type":"dark", "power":10, "accuracy":100},
+            {"move":"power-up punch", "type":"fighting", "power":8, "accuracy":100}
+        ],
+
+        "Snorlax": [
+            {"id":"#0143", "type":"normal", "hp":180},
+            {"move":"giga impact", "type":"normal", "power":30, "accuracy":70},
+            {"move":"body slam", "type":"normal", "power":10, "accuracy":100},
+            {"move":"bite", "type":"dark", "power":8, "accuracy":100}
+        ]
+    }
+}
