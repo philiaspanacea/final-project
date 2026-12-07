@@ -21,12 +21,51 @@
 
 }
 
+#selection {
+    display: flex;
+    margin-top: 100px;
+}
+
+#sprite {
+    height: 180px;
+    width: 180px;
+}
+
+#name {
+    border: none;
+    background-color: beige;
+    height: 50px;
+    width: 180px;
+    font-size: 30px;
+}
+
+#name:hover {
+    color: rgb(37, 117, 70);
+}
+
+#start {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+#start button {
+    font-size: 50px;
+    border: none;
+    background-color: beige;
+}
+
+#start button:hover {
+    color: rgb(37, 117, 70);
+}
+
 #antag {
     height: 250px;
     width: 700px;
     margin-left: 100px;
     display: flex;
-    background-color: rgb(23, 133, 82);
+    background-color: rgb(37, 117, 70);
 }
 
 #antag #info {
@@ -94,4 +133,8 @@
     border-color: rgb(0, 0, 0);
     background-color: rgb(255, 255, 255);
 
+}
+
+#moves button:hover {
+    background-color: rgb(215, 219, 219);
 }
