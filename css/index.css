@@ -21,28 +21,6 @@
 
 }
 
-#selection {
-    display: flex;
-    margin-top: 100px;
-}
-
-#sprite {
-    height: 180px;
-    width: 180px;
-}
-
-#name {
-    border: none;
-    background-color: beige;
-    height: 50px;
-    width: 180px;
-    font-size: 30px;
-}
-
-#name:hover {
-    color: rgb(37, 117, 70);
-}
-
 #start {
     display: flex;
     justify-content: center;
@@ -50,14 +28,62 @@
     margin-top: 50px;
 }
 
-#start button {
-    font-size: 50px;
-    border: none;
-    background-color: beige;
+#selection {
+    display: flex;
+    margin-top: 70px;
 }
 
-#start button:hover {
-    color: rgb(37, 117, 70);
+#sprite {
+    height: 180px;
+    width: 180px;
+}
+
+#Piplup {
+    border: none;
+    background-color: beige;
+    height: 50px;
+    width: 180px;
+    font-size: 30px;
+}
+
+#Piplup:hover {
+    color: rgb(81, 154, 214);
+}
+
+#Oshawott {
+    border: none;
+    background-color: beige;
+    height: 50px;
+    width: 180px;
+    font-size: 30px;
+}
+
+#Oshawott:hover {
+    color: rgb(81, 154, 214);
+}
+
+#Scraggy {
+    border: none;
+    background-color: beige;
+    height: 50px;
+    width: 180px;
+    font-size: 30px;
+}
+
+#Scraggy:hover {
+    color: rgb(117, 66, 19);
+}
+
+#Snorlax {
+    border: none;
+    background-color: beige;
+    height: 50px;
+    width: 180px;
+    font-size: 30px;
+}
+
+#Snorlax:hover {
+    color: rgb(107, 90, 114);
 }
 
 #antag {
