@@ -94,15 +94,15 @@
     background-color: rgb(37, 117, 70);
 }
 
-#antag #info {
+#antInfo {
     height: 180px;
     width: 425px;
     margin-top: -70px;
     background-color: cadetblue;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-self: center;
+    font-size: 30px
 }
 
 #antag #sprite {
@@ -123,10 +123,9 @@
     height: 230px;
     width: 230px;
     margin-top: 20px;
-    background-color: rgb(238, 130, 148);
 }
 
-#protag #info {
+#proInfo {
     height: 180px;
     width: 425px;
     margin-top: 70px;
@@ -135,24 +134,16 @@
     flex-direction: column;
     justify-content: center;
     align-self: center;
+    font-size: 30px
+
 }
 
-#info h2 {
-    font-size: 45px;
-    margin-left: 5px;
-}
-
-#info h4 {
-    font-size: 25px;
-    margin-left: 5px;
-}
-
-#moves {
+#move {
     display: grid;
     grid-template-columns: auto auto;
 }
 
-#moves button {
+#move button {
     font-size: 20px;
     width: 205px;
     height: 45px;
@@ -161,6 +152,23 @@
 
 }
 
-#moves button:hover {
+#move button:hover {
     background-color: rgb(215, 219, 219);
+}
+
+#end {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#end button{
+    border: none;
+    background-color: rgba(245, 245, 220, 0);
+    font-size: 20px;
+}
+
+#end button:hover{
+    color: rgb(175, 148, 148);
 }
