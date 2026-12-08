@@ -80,11 +80,11 @@ function display(itm) {
             const sprite = document.createElement("img");
             const moves = document.createElement("button");
 
+            const antagHpEl = document.createElement("h4");
+            const antagNameEl = document.createElement("h2");
             const antagBox = document.createElement("div");
             const antagSpriteBox = document.createElement("div");
             const antagSprite = document.createElement("img");
-            const antagHpEl = document.createElement("h4");
-            const antagNameEl = document.createElement("h2");
 
             ele1.id = "proInfo";
             ele3.id = "move";
@@ -100,21 +100,22 @@ function display(itm) {
 
             moves.innerHTML = "placeholder";
 
-            antagBox.id = "antagInfo";
-            antagSprite.id = "sprite";
-            antagSprite.src += enemyPoke.sprite;
-
             antagHpEl.id = "antagHp";
             antagHpEl.innerHTML = "Hp: " + antagHp;
 
             antagNameEl.id = "antagName";
             antagNameEl.innerHTML += enemyPoke.name;
 
+            antagBox.id = "antInfo";
+            antagSprite.id = "sprite";
+            antagSprite.src += enemyPoke.sprite;
+
+            
             antagSpriteBox.appendChild(antagSprite);
-            antagBox.appendChild(antagNameEl);
-            antagBox.appendChild(antagHpEl);
             antag.appendChild(antagSpriteBox);
             antag.appendChild(antagBox);
+            antagBox.appendChild(antagNameEl);
+            antagBox.appendChild(antagHpEl);
 
             ele2.appendChild(sprite);
             ele1.appendChild(pokeName);
