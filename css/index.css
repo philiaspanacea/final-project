@@ -97,7 +97,7 @@
 #antInfo {
     height: 180px;
     width: 425px;
-    margin-top: -70px;
+    margin-top: 70px;
     display: flex;
     flex-direction: column;
     align-self: center;

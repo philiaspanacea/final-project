@@ -68,7 +68,7 @@ function display(itm) {
             console.log ("Enemy is " + enemyPoke.name + "!");
 
             let proHp = Number(itm.hp) || 100;
-            let antagHp = Number(enemyPoke.hp) || 100;
+            let antHp = Number(enemyPoke.hp) || 100;
             const attackDmg = 20;
             const enemyDmg = 15;
 
@@ -80,14 +80,15 @@ function display(itm) {
             const sprite = document.createElement("img");
             const moves = document.createElement("button");
 
-            const antagHpEl = document.createElement("h4");
-            const antagNameEl = document.createElement("h2");
-            const antagBox = document.createElement("div");
-            const antagSpriteBox = document.createElement("div");
+            const ele4 = document.createElement("div");
+            const ele5 = document.createElement("div");
+            const antagHp = document.createElement("h4");
+            const antagName = document.createElement("h2");
             const antagSprite = document.createElement("img");
-
+            
             ele1.id = "proInfo";
             ele3.id = "move";
+            ele4.id = "antInfo";
 
             sprite.id = "sprite";
             sprite.src += itm.sprite;
@@ -100,47 +101,49 @@ function display(itm) {
 
             moves.innerHTML = "placeholder";
 
-            antagHpEl.id = "antagHp";
-            antagHpEl.innerHTML = "Hp: " + antagHp;
+            antagHp.id = "antagHp";
+            antagHp.innerHTML = "Hp: " + antHp;
 
-            antagNameEl.id = "antagName";
-            antagNameEl.innerHTML += enemyPoke.name;
+            antagName.id = "antagName";
+            antagName.innerHTML += enemyPoke.name;
 
-            antagBox.id = "antInfo";
             antagSprite.id = "sprite";
             antagSprite.src += enemyPoke.sprite;
-
             
-            antagSpriteBox.appendChild(antagSprite);
-            antag.appendChild(antagSpriteBox);
-            antag.appendChild(antagBox);
-            antagBox.appendChild(antagNameEl);
-            antagBox.appendChild(antagHpEl);
-
             ele2.appendChild(sprite);
+
             ele1.appendChild(pokeName);
             ele1.appendChild(hp);
+
             ele1.appendChild(ele3);
             ele3.appendChild(moves);
             protag.appendChild(ele2);
             protag.appendChild(ele1);
 
+
+            ele4.appendChild(antagName);
+            ele4.appendChild(antagHp);
+            antag.appendChild(ele4);
+            
+            ele5.appendChild(antagSprite);
+            antag.appendChild(ele5);            
+
             moves.addEventListener("click", ()=>{
                 console.log("move works!");
 
-                if (antagHp <= 0 || proHp <= 0) {
+                if (antHp <= 0 || proHp <= 0) {
                     console.log("Battle is already over!");
                     return;
                 }
 
-                antagHp -= attackDmg;
-                if (antagHp < 0) {
-                    antagHp = 0;
+                antHp -= attackDmg;
+                if (antHp < 0) {
+                    antHp = 0;
                 }
-                antagHpEl.innerHTML = "Hp: " + antagHp;
-                console.log("Dealt " + attackDmg + " damage to " + enemyPoke.name + "! Enemy HP: " + antagHp);
+                antagHp.innerHTML = "Hp: " + antHp;
+                console.log("Dealt " + attackDmg + " damage to " + enemyPoke.name + "! Enemy HP: " + antHp);
 
-                if (antagHp === 0) {
+                if (antHp === 0) {
                     addWin();
                     moves.disabled = true;
                     moves.innerHTML = "Victory!";
