@@ -5,17 +5,36 @@ const selection = document.getElementById("selection");
 const start = document.getElementById("start");
 const end = document.getElementById("end");
 const antag = document.getElementById("antag");
-const protag = document.getElementById("protag")
+const protag = document.getElementById("protag");
 
-battle.style.display = "none"
-end.style.display = "none"
+battle.style.display = "none";
+end.style.display = "none";
+
+let wins = Number(localStorage.getItem("wins")) || 0;
+let allPokemon = [];
+console.log("Wins: " + wins);
+
+function addWin() {
+    wins += 1;
+    localStorage.setItem("wins", wins);
+    console.log("Win recorded! Total wins: " + wins);
+}
+
+function pickEnemy(selectedPoke) {
+    if (allPokemon.length <= 1) {
+        return selectedPoke;
+    }
+    const choices = allPokemon.filter((p) => p.name !== selectedPoke.name);
+    const randomIndex = Math.floor(Math.random() * choices.length);
+    return choices[randomIndex];
+}
 
 async function loadPoke() {
-  const response = await fetch("data/pokemon.json");
-  const pokemon = await response.json();
+    const response = await fetch("data/pokemon.json");
+    const pokemon = await response.json();
+    allPokemon = pokemon;
 
-  pokemon.forEach(display)
-
+    pokemon.forEach(display);
 }
 
 loadPoke();
@@ -24,7 +43,7 @@ function display(itm) {
     const ele = document.createElement("div");
 
     const sprite = document.createElement("img");
-    sprite.id = 'sprite';
+    sprite.id = "sprite";
     sprite.src += itm.sprite;
 
     const name = document.createElement("button");
@@ -33,22 +52,26 @@ function display(itm) {
 
     ele.appendChild(sprite);
     ele.appendChild(name);
-    selection.appendChild(ele)
-    
+    selection.appendChild(ele);
 
     name.addEventListener("click", ()=>{
-        let state = 0
-        if (state = 1){
-            console.log (itm.name + " selected!");
-            start.style.display = "none";
-            selection.style.display = "none";
-            battle.style.display = "block"
-            end.style.display = "block"
-        }
+        console.log (itm.name + " selected!");
+        start.style.display = "none";
+        selection.style.display = "none";
+        battle.style.display = "block";
+        end.style.display = "block";
 
-        if (battle.style.display = "block"){
+        if (battle.style.display === "block"){
             console.log ("Working!");
-            
+
+            const enemyPoke = pickEnemy(itm);
+            console.log ("Enemy is " + enemyPoke.name + "!");
+
+            let proHp = Number(itm.hp) || 100;
+            let antagHp = Number(enemyPoke.hp) || 100;
+            const attackDmg = 20;
+            const enemyDmg = 15;
+
             const ele1 = document.createElement("div");
             const ele2 = document.createElement("div");
             const ele3 = document.createElement("div");
@@ -57,19 +80,41 @@ function display(itm) {
             const sprite = document.createElement("img");
             const moves = document.createElement("button");
 
-            ele1.id = 'proInfo';
-            ele3.id = 'move';
+            const antagBox = document.createElement("div");
+            const antagSpriteBox = document.createElement("div");
+            const antagSprite = document.createElement("img");
+            const antagHpEl = document.createElement("h4");
+            const antagNameEl = document.createElement("h2");
 
-            sprite.id = 'sprite';
+            ele1.id = "proInfo";
+            ele3.id = "move";
+
+            sprite.id = "sprite";
             sprite.src += itm.sprite;
 
-            hp.id = 'hp';
-            hp.innerHTML += "Hp: " + itm.hp;
+            hp.id = "hp";
+            hp.innerHTML = "Hp: " + proHp;
 
-            pokeName.id = 'pokeName';
+            pokeName.id = "pokeName";
             pokeName.innerHTML += itm.name;
 
             moves.innerHTML = "placeholder";
+
+            antagBox.id = "antagInfo";
+            antagSprite.id = "sprite";
+            antagSprite.src += enemyPoke.sprite;
+
+            antagHpEl.id = "antagHp";
+            antagHpEl.innerHTML = "Hp: " + antagHp;
+
+            antagNameEl.id = "antagName";
+            antagNameEl.innerHTML += enemyPoke.name;
+
+            antagSpriteBox.appendChild(antagSprite);
+            antagBox.appendChild(antagNameEl);
+            antagBox.appendChild(antagHpEl);
+            antag.appendChild(antagSpriteBox);
+            antag.appendChild(antagBox);
 
             ele2.appendChild(sprite);
             ele1.appendChild(pokeName);
@@ -79,19 +124,46 @@ function display(itm) {
             protag.appendChild(ele2);
             protag.appendChild(ele1);
 
+            moves.addEventListener("click", ()=>{
+                console.log("move works!");
 
+                if (antagHp <= 0 || proHp <= 0) {
+                    console.log("Battle is already over!");
+                    return;
+                }
 
-            ele3.addEventListener("click", ()=>{
-                console.log("move works!")
-            })
+                antagHp -= attackDmg;
+                if (antagHp < 0) {
+                    antagHp = 0;
+                }
+                antagHpEl.innerHTML = "Hp: " + antagHp;
+                console.log("Dealt " + attackDmg + " damage to " + enemyPoke.name + "! Enemy HP: " + antagHp);
+
+                if (antagHp === 0) {
+                    addWin();
+                    moves.disabled = true;
+                    moves.innerHTML = "Victory!";
+                    return;
+                }
+
+                proHp -= enemyDmg;
+                if (proHp < 0) {
+                    proHp = 0;
+                }
+                hp.innerHTML = "Hp: " + proHp;
+                console.log(enemyPoke.name + " dealt " + enemyDmg + " damage! Your HP: " + proHp);
+
+                if (proHp === 0) {
+                    moves.disabled = true;
+                    moves.innerHTML = "Defeated!";
+                    console.log("You lost the battle!");
+                }
+            });
         }
-    })
+    });
 
     end.addEventListener("click",()=>{
-        console.log("working end")
-        location.reload()
-
-    })
+        console.log("working end");
+        location.reload();
+    });
 }
-
-

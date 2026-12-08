@@ -1,7 +1,6 @@
 [
   {"move":"bubble beam", "type":"water", "power":10, "accuracy":100},
   {"move":"water gun", "type":"water", "power":8, "accuracy":100},
-
   {"move":"hydro pump", "type":"water", "power":30, "accuracy":70},
 
   {"move":"aerial ace", "type":"flying", "power":10, "accuracy":100},
