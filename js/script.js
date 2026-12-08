@@ -6,11 +6,13 @@ const start = document.getElementById("start");
 const end = document.getElementById("end");
 const antag = document.getElementById("antag");
 const protag = document.getElementById("protag");
+const winCount = document.getElementById("winCount");
 
 battle.style.display = "none";
 end.style.display = "none";
 
 let wins = Number(localStorage.getItem("wins")) || 0;
+winCount.innerHTML = "Wins: " + wins;
 let allPokemon = [];
 console.log("Wins: " + wins);
 
@@ -18,6 +20,7 @@ function addWin() {
     wins += 1;
     localStorage.setItem("wins", wins);
     console.log("Win recorded! Total wins: " + wins);
+
 }
 
 function pickEnemy(selectedPoke) {
