@@ -10,19 +10,21 @@
     justify-content: center;
     align-items: center;
     margin-top: 30px;
-    background-color: aliceblue;
+    background-color: rgb(118, 123, 128);
+    border-radius: 10px;
 }
 
 #winCount {
     font-size: 25px;
+    color: whitesmoke;
 }
 
 #game {
     height: 500px;
     width: 800px;
-    background-color: beige;
+    background-color: whitesmoke;
     padding: 10px;
-
+    border-radius: 10px;
 }
 
 #start {
@@ -44,7 +46,7 @@
 
 #Piplup {
     border: none;
-    background-color: beige;
+    background-color: rgba(124, 221, 100, 0);
     height: 50px;
     width: 180px;
     font-size: 30px;
@@ -56,7 +58,7 @@
 
 #Oshawott {
     border: none;
-    background-color: beige;
+    background-color:rgba(124, 221, 100, 0);
     height: 50px;
     width: 180px;
     font-size: 30px;
@@ -68,7 +70,7 @@
 
 #Scraggy {
     border: none;
-    background-color: beige;
+    background-color: rgba(124, 221, 100, 0);
     height: 50px;
     width: 180px;
     font-size: 30px;
@@ -80,7 +82,7 @@
 
 #Snorlax {
     border: none;
-    background-color: beige;
+    background-color: rgba(124, 221, 100, 0);
     height: 50px;
     width: 180px;
     font-size: 30px;
@@ -91,11 +93,13 @@
 }
 
 #antag {
-    height: 250px;
+    height: 245px;
     width: 700px;
     margin-left: 100px;
     display: flex;
-    
+    background-color: rgb(229, 145, 145);
+    border-radius: 10px;
+
 }
 
 #antInfo {
@@ -105,37 +109,42 @@
     display: flex;
     flex-direction: column;
     align-self: center;
-    font-size: 30px
+    font-size: 30px;
+    gap: 10px;
 }
 
 #antag #sprite {
-    height: 230px;
-    width: 230px;
+    height: 220px;
+    width: 220px;
+    margin-top: 10px;
 }
 
 #protag {
-    height: 250px;
+    height: 245px;
     width: 700px;
+    margin-top: 10px;
     margin-right: 100px;
     display: flex;
+    background-color: rgb(155, 204, 219);
+    border-radius: 10px;
 }
 
 #protag #sprite {
-    height: 230px;
-    width: 230px;
-    margin-top: 20px;
+    height: 220px;
+    width: 220px;
+    margin-top: 15px;
 }
 
 #proInfo {
     height: 180px;
     width: 425px;
-    margin-top: 70px;
+    margin-top: 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-self: center;
-    font-size: 30px
-
+    font-size: 30px;
+    gap: 10px;
 }
 
 #move {
@@ -167,8 +176,9 @@
     border: none;
     background-color: rgba(245, 245, 220, 0);
     font-size: 20px;
+    color: whitesmoke;
 }
 
 #end button:hover{
-    color: rgb(175, 148, 148);
+    color: rgb(212, 214, 214);
 }

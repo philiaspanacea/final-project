@@ -1,4 +1,4 @@
-console.log ("Hello! Wolrd!");
+console.log ("Hello Wolrd!");
 
 const battle = document.getElementById("battle");
 const selection = document.getElementById("selection");
@@ -20,7 +20,6 @@ function addWin() {
     wins += 1;
     localStorage.setItem("wins", wins);
     console.log("Win recorded! Total wins: " + wins);
-
 }
 
 function pickEnemy(selectedPoke) {
